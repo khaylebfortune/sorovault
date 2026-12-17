@@ -637,3 +637,19 @@ func ExampleNewRPCFetcher() {
 	// Output:
 	// Test SDF Network ; September 2015 <nil>
 }
+
+// ExampleValidateContractID shows the cheap pre-flight check the CLI and API
+// run before spending a network round trip: a well-formed contract address is
+// accepted, and a malformed one is rejected rather than dialled.
+func ExampleValidateContractID() {
+	// A well-formed contract (C...) address.
+	fmt.Println(stellar.ValidateContractID("CDZZXVGUCLBUTE3WDD6TF2NXPTBPOYTVPPBBIZMSPVIQLUG226XJ4PAN"))
+
+	// A malformed address is rejected. The reason text comes from the strkey
+	// decoder, so the example only reports whether an error was returned.
+	fmt.Println(stellar.ValidateContractID("not-a-contract") != nil)
+
+	// Output:
+	// <nil>
+	// true
+}
